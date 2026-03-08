@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prominence Bank — Account Opening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ============================================================
+   RESET & TOKENS
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:      #0b1f3a;
+  --navy-mid:  #142d52;
+  --navy-lt:   #1e3f6e;
+  --cyan:      #4dc8f0;
+  --cyan:      #4dc8f0;
+  --cyan:      #4dc8f0;
+  --cream:     #faf8f4;
+  --cream-dk:  #f0ede6;
+  --smoke:     #e8e4db;
+  --mist:      #c8c2b5;
+  --ink:       #1a1a2e;
+  --slate:     #4a5568;
+  --steel:     #718096;
+  --error:     #c0392b;
+  --success:   #1a7a4a;
+
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'DM Sans', system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius:    10px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 2px 8px rgba(11,31,58,.08);
+  --shadow:    0 8px 32px rgba(11,31,58,.12);
+  --shadow-lg: 0 20px 60px rgba(11,31,58,.18);
+
+  --transition: .22s cubic-bezier(.4,0,.2,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  background:  var(--navy-dark);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+/* COLORS */
+:root {
+  --navy-deep:    #0a1628;
+  --navy-dark:    #0d1f3c;
+  --navy-mid:     #102040;
+  --navy-card:    #0f2347;
+  --navy-input:   #0c1c35;
+  --cyan:         #4dc8f0;
+  --cyan-light:   #7dd8f5;
+  --cyan-dim:     #2a9fc8;
+  --cyan-glow:    rgba(77,200,240,0.18);
+  --cyan-border:  rgba(77,200,240,0.35);
+  --cyan-border2: rgba(77,200,240,0.15);
+  --text-white:   #e8f4fd;
+  --text-light:   #a8c8e0;
+  --text-muted:   #6a8fa8;
+  --border-soft:  rgba(77,200,240,0.2);
+  --cyan:         #4dc8f0;
+  --error:        #ff6b6b;
+  --success:      #4ecb71;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background: var(--navy-deep);
+  color: var(--text-white);
+  min-height: 100vh;
+  font-size: 14px;
+  background-image:
+    radial-gradient(ellipse at 10% 20%, rgba(77,200,240,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(77,200,240,0.04) 0%, transparent 50%);
+}
+
+/* ─── TOP BAR ─── */
+.topbar {
+  background: #b3e5f7;
+  padding: 8px 40px;
+  display: flex; align-items: center; gap: 32px;
+  font-size: 13px; color: #0a1628; font-weight: 500;
+}
+.topbar-item { display: flex; align-items: center; gap: 7px; }
+.topbar-item svg { flex-shrink:0; }
+
+/* ─── NAVBAR ─── */
+.navbar {
+  background: var(--navy-dark);
+  padding: 0 40px;
+  display: flex; align-items: center;
+  border-bottom: 2px solid var(--border-soft);
+  position: sticky; top:0; z-index:100;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 0;
+  padding: 14px 0; margin-right: 50px; text-decoration:none;
+}
+.logo-box {
+  background: var(--navy-card);
+  border: 2px solid var(--cyan-border);
+  border-radius: 6px;
+  padding: 10px 16px;
+  display: flex; flex-direction:column; align-items:center;
+  gap: 0;
+}
+.logo-arc {
+  width: 54px; height: 28px;
+  border: 3px solid var(--cyan);
+  border-bottom: none;
+  border-radius: 54px 54px 0 0;
+  margin-bottom: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.logo-dots {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 120%, var(--cyan-glow), transparent 60%);
+}
+.logo-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.logo-sub {
+  font-size: 9px; letter-spacing: 3px;
+  color: var(--text-muted); text-transform:uppercase;
+}
+.nav-links { display:flex; gap:0; flex:1; }
+.nav-link {
+  padding: 22px 18px;
+  font-size: 14px; font-weight: 500;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: all 0.2s; white-space:nowrap;
+  border-bottom: 3px solid transparent;
+  position:relative; top: 2px;
+}
+.nav-link:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
+.nav-link.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+.nav-link.boxed {
+  border: 2px solid var(--cyan-border);
+  border-radius: 4px;
+  padding: 8px 18px;
+  margin: auto 8px;
+  top:0;
+  background: transparent;
+}
+.nav-link.boxed:hover { background: var(--cyan-glow); }
+
+/* FOOTER */
+.pb-footer-navy {
+  background: var(--navy-darker);
+  color: var(--text-dim);
+  padding: 50px 5% 30px;
+  text-align: center;
+  font-size: 12px;
+  border-top: 1px solid rgba(197, 160, 89, 0.2);
+}
+.pb-footer-brand { color: #fff; font-weight: bold; letter-spacing: 2px; margin-bottom: 15px; }
+.pb-footer-info p { margin: 5px 0; }
+.pb-footer-bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); }
+.pb-footer-bottom a { color: var(--text-dim); text-decoration: none; }
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.pb-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, var(--navy-lt) 100%);
+  padding: clamp(40px, 8vw, 80px) clamp(16px, 5vw, 80px) clamp(32px, 6vw, 60px);
+  position: relative;
+  overflow: hidden;
+}
+.pb-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 85% 40%, rgba(201,168,76,.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.pb-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 40px;
+  background:var(--navy-dark);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.pb-hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.pb-hero-eyebrow {
+  font-family: var(--ff-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.pb-hero-eyebrow::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--cyan);
+  display: block;
+}
+.pb-hero h1 {
+  font-family: var(--ff-display);
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  margin-bottom: 16px;
+}
+.pb-hero h1 em { color: var(--cyan); font-style: italic; font-weight: 400; }
+.pb-hero-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,.65);
+  max-width: 500px;
+  line-height: 1.7;
+}
+.pb-hero-stats {
+  display: flex; gap: 32px;
+  flex-shrink: 0;
+}
+.pb-hero-stat {
+  text-align: center;
+}
+.pb-hero-stat strong {
+  display: block;
+  font-family: var(--ff-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--cyan);
+  line-height: 1;
+}
+.pb-hero-stat span {
+  font-size: 11px;
+  color: rgba(255,255,255,.5);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ============================================================
+   FORM TABS
+   ============================================================ */
+.pb-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 40px) 80px;
+}
+
+.pb-form-tabs {
+  display: flex;
+  gap: 0;
+  background: var(--navy);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.pb-tab-btn {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 18px 24px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,.45);
+  font-family: var(--ff-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  letter-spacing: .02em;
+}
+.pb-tab-btn i { font-size: 16px; }
+.pb-tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transition: var(--transition);
+}
+.pb-tab-btn.active {
+  color: #fff;
+  background: rgba(201,168,76,.12);
+}
+.pb-tab-btn.active::after { transform: scaleX(1); }
+.pb-tab-btn:hover:not(.active) {
+  color: rgba(255,255,255,.75);
+  background: rgba(255,255,255,.04);
+}
+
+.pb-tab-panel { display: none; }
+.pb-tab-panel.active { display: block; }
+
+/* ============================================================
+   FORM WRAPPER
+   ============================================================ */
+.pbf-wrap {
+  background: #fff;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* ============================================================
+   STEP NAVIGATOR
+   ============================================================ */
+.pbf-step-nav {
+  display: flex;
+  background: var(--cream-dk);
+  border-bottom: 1px solid var(--smoke);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.pbf-step-nav::-webkit-scrollbar { display: none; }
+
+.pbf-step-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 18px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--ff-body);
+  color: var(--steel);
+  border: none;
+  background: transparent;
+  border-right: 1px solid var(--smoke);
+  flex: 0 0 auto;
+  white-space: nowrap;
+  cursor: default;
+  transition: var(--transition);
+  letter-spacing: .03em;
+}
+.pbf-step-btn:last-child { border-right: none; }
+
+.pbf-step-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--mist);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.pbf-step-btn.pbf-active {
+  color: var(--navy);
+  background: #fff;
+  font-weight: 600;
+}
+.pbf-step-btn.pbf-active .pbf-step-num {
+  background: var(--cyan);
+  color: var(--navy);
+}
+.pbf-step-btn.pbf-done { color: var(--navy-lt); }
+.pbf-step-btn.pbf-done .pbf-step-num {
+  background: var(--navy);
+  position: relative;
+}
+.pbf-step-btn.pbf-done .pbf-step-num::after {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 9px;
+  color: #fff;
+  position: absolute;
+}
+.pbf-step-btn.pbf-done .pbf-step-num { font-size: 0; }
+
+/* ============================================================
+   PROGRESS BAR
+   ============================================================ */
+.pbf-progress-wrap {
+  background: #fff;
+  padding: 16px 28px 0;
+  border-bottom: 1px solid var(--smoke);
+}
+.pbf-progress-info {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.pbf-step-lbl {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: .02em;
+}
+.pbf-pct-lbl {
+  font-size: 12px;
+  color: var(--steel);
+  font-family: var(--ff-body);
+}
+.pbf-progress-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--smoke);
+  overflow: hidden;
+}
+.pbf-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cyan-dim), var(--cyan));
+  transition: width .45s cubic-bezier(.4,0,.2,1);
+}
+
+/* ============================================================
+   CARD & PANELS
+   ============================================================ */
+.pbf-card {
+  padding: clamp(20px, 4vw, 40px) clamp(20px, 4vw, 40px) 32px;
+}
+.pbf-panel { display: none; animation: pbf-fade-in .3s ease; }
+.pbf-panel.pbf-active { display: block; }
+
+@keyframes pbf-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.pbf-step-title {
+  font-family: var(--ff-display);
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+  letter-spacing: .01em;
+}
+.pbf-step-desc {
+  font-size: 14px;
+  color: var(--steel);
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--smoke);
+}
+
+/* ============================================================
+   GRID & FIELDS
+   ============================================================ */
+.pbf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 28px;
+}
+.pbf-field {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.pbf-field.pbf-span2 { grid-column: span 2; }
+
+.pbf-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.pbf-req { color: var(--cyan-dim); margin-left: 2px; }
+
+.pbf-field input[type="text"],
+.pbf-field input[type="email"],
+.pbf-field input[type="tel"],
+.pbf-field input[type="date"],
+.pbf-field input[type="number"],
+.pbf-field input[type="url"],
+.pbf-field select,
+.pbf-field textarea {
+  border: 1.5px solid var(--smoke);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 14px;
+  font-family: var(--ff-body);
+  color: var(--ink);
+  background: var(--cream);
+  width: 100%;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+}
+.pbf-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%23718096'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+.pbf-field input:focus,
+.pbf-field select:focus,
+.pbf-field textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(201,168,76,.12);
+}
+.pbf-field textarea { resize: vertical; min-height: 90px; }
+.pbf-field.pbf-invalid input,
+.pbf-field.pbf-invalid select,
+.pbf-field.pbf-invalid textarea {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(192,57,43,.08);
+}
+.pbf-err { font-size: 11.5px; color: var(--error); display: none; }
+.pbf-err i { margin-right: 4px; }
+.pbf-field.pbf-invalid .pbf-err { display: block; }
+.pbf-hint { font-size: 12px; color: var(--mist); }
+
+/* ============================================================
+   RADIO ACCOUNT TYPE CARDS
+   ============================================================ */
+.pbf-radio-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.pbf-radio-card {
+  border: 2px solid var(--smoke);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  cursor: pointer;
+  position: relative;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  background: var(--cream);
+}
+.pbf-radio-card:hover {
+  border-color: var(--mist);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.pbf-radio-card.pbf-selected {
+  border-color: var(--cyan);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(201,168,76,.15), var(--shadow-sm);
+}
+.pbf-radio-card input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+.pbf-radio-inner { display: flex; align-items: flex-start; gap: 12px; }
+.pbf-radio-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--mist);
+  background: #fff;
+  flex-shrink: 0;
+  margin-top: 3px;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.pbf-radio-card.pbf-selected .pbf-radio-dot {
+  border-color: var(--cyan);
+  background: var(--cyan);
+}
+.pbf-radio-card.pbf-selected .pbf-radio-dot::after {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  display: block;
+}
+.pbf-radio-text strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  display: block;
+  margin-bottom: 3px;
+}
+.pbf-radio-text span { font-size: 12.5px; color: var(--slate); }
+.pbf-radio-text em {
+  font-size: 12px;
+  color: var(--cyan-dim);
+  font-style: normal;
+  font-weight: 600;
+  display: block;
+  margin-top: 6px;
+}
+
+/* ============================================================
+   SECTION HEADER
+   ============================================================ */
+.pbf-section-hdr {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin: 32px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--smoke);
+}
+.pbf-section-hdr::before {
+  content: '';
+  width: 3px; height: 16px;
+  background: var(--cyan);
+  border-radius: 2px;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   FILE UPLOAD ZONES
+   ============================================================ */
+.pbf-upload {
+  border: 2px dashed var(--smoke);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--cream);
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+  position: relative;
+}
+.pbf-upload:hover,
+.pbf-upload.pbf-dragover {
+  border-color: var(--cyan);
+  background: rgba(201,168,76,.04);
+  box-shadow: 0 0 0 3px rgba(201,168,76,.08);
+}
+.pbf-upload-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--navy-mid), var(--navy));
+  color: var(--cyan);
+  font-size: 22px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;--cyan
+  transition: var(--transition);
+}
+.pbf-upload:hover .pbf-upload-icon { background: var(--cyan); color: var(--navy); }
+.pbf-upload-lbl {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.pbf-upload-hint {
+  font-size: 12px;
+  color: var(--mist);
+}
+.pbf-upload input[type="file"] { display: none; }
+.pbf-upload-fname {
+  font-size: 13px;
+  color: var(--success);
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   INFO & WARNING BOXES
+   ============================================================ */
+.pbf-infobox {
+  background: rgba(201,168,76,.06);
+  border: 1px solid rgba(201,168,76,.25);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.pbf-infobox h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 7px;
+}
+.pbf-infobox h4 i { color: var(--cyan); }
+.pbf-infobox p { font-size: 13.5px; color: var(--slate); margin-bottom: 6px; }
+.pbf-infobox ul { list-style: none; padding: 0; }
+.pbf-infobox ul li {
+  font-size: 13.5px;
+  color: var(--slate);
+  margin-bottom: 5px;
+  padding-left: 16px;
+  position: relative;
+}
+.pbf-infobox ul li::before { content: '—'; position: absolute; left: 0; color: var(--cyan-dim); font-size: 11px; top: 2px; }
+.pbf-infobox.pbf-purple {
+  background: rgba(11,31,58,.04);
+  border-color: rgba(11,31,58,.15);
+  border-left-color: var(--navy);
+}
+.pbf-infobox.pbf-purple h4 i { color: var(--navy); }
+
+.pbf-warn {
+  background: rgba(192,57,43,.05);
+  border: 1px solid rgba(192,57,43,.2);
+  border-left: 3px solid var(--error);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-size: 13.5px;
+  color: #5c1e18;
+  margin: 16px 0;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.pbf-warn-icon { font-size: 16px; color: var(--error); flex-shrink: 0; margin-top: 1px; }
+
+/* ============================================================
+   COLLAPSIBLE
+   ============================================================ */
+.pbf-coll {
+  border: 1px solid var(--smoke);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.pbf-coll-hdr {
+  padding: 14px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--cream-dk);
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  user-select: none;
+  transition: background var(--transition);
+  letter-spacing: .01em;
+}
+.pbf-coll-hdr:hover { background: var(--smoke); }
+.pbf-coll-hdr .pbf-coll-arrow {
+  color: var(--steel);
+  font-size: 12px;
+  transition: transform var(--transition);
+}
+.pbf-coll.pbf-open .pbf-coll-hdr .pbf-coll-arrow { transform: rotate(180deg); }
+.pbf-coll-body {
+  display: none;
+  padding: 18px 20px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--slate);
+  background: #fff;
+  border-top: 1px solid var(--smoke);
+}
+.pbf-coll.pbf-open .pbf-coll-body { display: block; }
+
+/* ============================================================
+   CHECKBOX ROW
+   ============================================================ */
+.pbf-cb-row {
+  display: flex; gap: 14px; align-items: flex-start;
+  margin: 20px 0;
+  padding: 16px 18px;
+  background: var(--cream);
+  border: 1px solid var(--smoke);
+  border-radius: var(--radius);
+}
+.pbf-cb-row input[type="checkbox"] {
+  width: 18px; height: 18px;
+  margin-top: 2px; flex-shrink: 0;
+  accent-color: var(--navy);
+  cursor: pointer;
+}
+.pbf-cb-row label {
+  font-size: 13.5px;
+  color: var(--slate);
+  line-height: 1.6;
+  cursor: pointer;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 400 !important;
+}
+
+/* ============================================================
+   SIGNATURE
+   ============================================================ */
+.pbf-sig-wrap {
+  border: 2px solid var(--smoke);
+  border-radius: var(--radius);
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+.pbf-sig-wrap:hover { border-color: var(--mist); }
+.pbf-sig-wrap canvas { display: block; width: 100%; cursor: crosshair; }
+.pbf-sig-ph {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 13px;
+  color: var(--mist);
+  pointer-events: none;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.pbf-sig-ph i { font-size: 20px; }
+.pbf-sig-actions {
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+  margin-top: 8px;
+}
+.pbf-sig-clear {
+  font-size: 12px;
+  color: var(--steel);
+  cursor: pointer;
+  text-decoration: none;
+  background: none;
+  border: 1px solid var(--smoke);
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: var(--transition);
+  font-family: var(--ff-body);
+}
+.pbf-sig-clear:hover { border-color: var(--error); color: var(--error); }
+
+/* ============================================================
+   REVIEW TABLE
+   ============================================================ */
+.pbf-review-section { margin-bottom: 24px; }
+.pbf-review-section h4 {
+  font-family: var(--ff-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--smoke);
+  letter-spacing: .01em;
+}
+.pbf-review-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.pbf-review-tbl tr:nth-child(even) td { background: var(--cream); }
+.pbf-review-tbl td {
+  padding: 9px 14px;
+  border: 1px solid var(--smoke);
+  vertical-align: top;
+}
+.pbf-review-tbl td:first-child {
+  font-weight: 600;
+  color: var(--slate);
+  width: 38%;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* ============================================================
+   NAV BUTTONS
+   ============================================================ */
+.pbf-form-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--smoke);
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.pbf-form-nav-right {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+
+.pbf-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--ff-body);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: .02em;
+}
+.pbf-btn-primary {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(11,31,58,.2);
+}
+.pbf-btn-primary:hover {
+  background: var(--navy-lt);
+  box-shadow: 0 6px 20px rgba(11,31,58,.28);
+  transform: translateY(-1px);
+}
+.pbf-btn-secondary {
+  background: #fff;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+.pbf-btn-secondary:hover {
+  background: var(--navy);
+  color: #fff;
+}
+.pbf-btn-submit {
+  background: linear-gradient(135deg, var(--cyan-dim), var(--cyan));
+  color: var(--navy);
+  font-weight: 700;
+  padding: 14px 36px;
+  box-shadow: 0 4px 20px rgba(201,168,76,.3);
+}
+.pbf-btn-submit:hover {
+  background: linear-gradient(135deg, var(--cyan), var(--cyan-lt));
+  box-shadow: 0 6px 24px rgba(201,168,76,.4);
+  transform: translateY(-1px);
+}
+
+.pbf-save-link {
+  font-size: 13px;
+  color: var(--steel);
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--ff-body);
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 0;
+  transition: color var(--transition);
+}
+.pbf-save-link:hover { color: var(--navy); }
+
+/* ============================================================
+   SUCCESS STATE
+   ============================================================ */
+.pbf-success {
+  text-align: center;
+  padding: clamp(40px, 6vw, 80px) 20px;
+}
+.pbf-success-icon {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--success), #15a356);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  color: #fff;
+  margin: 0 auto 24px;
+  box-shadow: 0 8px 32px rgba(26,122,74,.25);
+}
+.pbf-success h2 {
+  font-family: var(--ff-display);
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+.pbf-success p {
+  font-size: 15px;
+  color: var(--slate);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+.pbf-success-ref {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 24px;
+  background: var(--cream);
+  border: 1px solid var(--smoke);
+  border-radius: 30px;
+  font-size: 13px;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* ─── FOOTER ─── */
+.site-footer{
+  background:var(--navy-dark);
+  border-top:1px solid rgba(77,200,240,0.1);
+  padding:40px; text-align:center;
+}
+.footer-logo{
+  font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;
+  color:var(--cyan);letter-spacing:2px;margin-bottom:8px;
+}
+.footer-info{font-size:12px;color:var(--text-muted);line-height:2;}
+.footer-divider{height:1px;background:rgba(77,200,240,0.1);margin:20px auto;max-width:400px;}
+.footer-copy{font-size:11px;color:var(--text-muted);letter-spacing:1px;}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .pb-hero-inner { grid-template-columns: 1fr; }
+  .pb-hero-stats { display: none; }
+}
+
+@media (max-width: 640px) {
+  .pbf-grid { grid-template-columns: 1fr !important; }
+  .pbf-field.pbf-span2 { grid-column: span 1; }
+  .pbf-step-btn { padding: 10px 10px; font-size: 11px; gap: 5px; }
+  .pbf-step-num { width: 20px; height: 20px; font-size: 10px; }
+  .pbf-radio-cards { grid-template-columns: 1fr; }
+  .pbf-card { padding: 20px 16px 24px; }
+  .pb-form-tabs { border-radius: 0; }
+  .pbf-wrap { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+  .pb-tab-btn { padding: 14px 12px; font-size: 13px; }
+}
+
+@media (max-width: 400px) {
+  .pbf-form-nav { flex-direction: column; align-items: stretch; }
+  .pbf-form-nav > * { width: 100%; }
+  .pbf-form-nav-right { flex-direction: column; }
+  .pbf-btn { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+
+
+<!-- HEADER -->
+<div class="topbar">
+  <div class="topbar-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a1628" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.55 1.18 2 2 0 012.53 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l.87-.87a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+    +44 20 8895 6493
+  </div>
+  <div class="topbar-item">
+    <span style="background:#0a1628;color:#b3e5f7;font-size:10px;font-weight:700;padding:2px 5px;border-radius:3px;letter-spacing:1px;">KTT</span>
+    (051) 210567 PROMIN G
+  </div>
+  <div class="topbar-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a1628" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+    Diplomatic Jurisdiction – Foreign Trade Mission Office (ETMO)
+  </div>
+  <div class="topbar-item" style="margin-left:auto;">
+    <span style="background:#0a1628;color:#b3e5f7;font-size:11px;font-weight:700;padding:3px 8px;border-radius:3px;letter-spacing:1.5px;">FAQ</span>
+    FAQ
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-box">
+      <div class="logo-arc"><div class="logo-dots"></div></div>
+      <div class="logo-name">PROMINENCE</div>
+      <div class="logo-sub">— BANK —</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#" class="nav-link">Home</a>
+    <a href="#" class="nav-link">About Us</a>
+    <a href="#" class="nav-link">Fee</a>
+    <a href="#" class="nav-link">Open Account</a>
+    <a href="#" class="nav-link boxed active">KTT Account</a>
+    <a href="#" class="nav-link">Services ▾</a>
+    <a href="#" class="nav-link">Documents Verification</a>
+    <a href="#" class="nav-link">Contact Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="pb-hero">
+  <div class="pb-hero-inner">
+    <div>
+      <div class="pb-hero-eyebrow">Trusted Digital Banking</div>
+      <h1>Create Your<br><em>Secure Bank Account</em></h1>
+      <p class="pb-hero-sub">Open your account in just a few steps. Our secure online application system ensures fast processing, full compliance, and protection of your personal information..</p>
+    </div>
+    <div class="pb-hero-stats">
+      <div class="pb-hero-stat"><strong>7</strong><span>Simple<br>Steps</span></div>
+      <div class="pb-hero-stat"><strong>48h</strong><span>Review<br>Time</span></div>
+      <div class="pb-hero-stat"><strong>100%</strong><span>Secure<br>Portal</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="pb-page">
+
+  <!-- FORM TABS -->
+  <div class="pb-form-tabs">
+    <button class="pb-tab-btn active" onclick="pbShowTab('personal', this)">
+      <i class="fa-regular fa-user"></i> Personal Account
+    </button>
+    <button class="pb-tab-btn" onclick="pbShowTab('business', this)">
+      <i class="fa-regular fa-building"></i> Business Account
+    </button>
+  </div>
+
+  <!-- ================================================================
+       PERSONAL FORM
+       ================================================================ -->
+  <div class="pb-tab-panel active" id="tab-personal">
+    <div class="pbf-wrap" id="pbf-personal">
+
+      <div class="pbf-step-nav">
+        <div class="pbf-step-btn pbf-active" data-step="1"><span class="pbf-step-num">1</span> Account Type</div>
+        <div class="pbf-step-btn" data-step="2"><span class="pbf-step-num">2</span> Personal Details</div>
+        <div class="pbf-step-btn" data-step="3"><span class="pbf-step-num">3</span> Address &amp; Contact</div>
+        <div class="pbf-step-btn" data-step="4"><span class="pbf-step-num">4</span> Transaction Profile</div>
+        <div class="pbf-step-btn" data-step="5"><span class="pbf-step-num">5</span> Source of Funds</div>
+        <div class="pbf-step-btn" data-step="6"><span class="pbf-step-num">6</span> KYC Uploads</div>
+        <div class="pbf-step-btn" data-step="7"><span class="pbf-step-num">7</span> Review &amp; Submit</div>
+      </div>
+
+      <div class="pbf-progress-wrap">
+        <div class="pbf-progress-info">
+          <span class="pbf-step-lbl">Step 1 of 7</span>
+          <span class="pbf-pct-lbl">14% Complete</span>
+        </div>
+        <div class="pbf-progress-track"><div class="pbf-progress-fill" style="width:14%"></div></div>
+      </div>
+
+      <div class="pbf-card">
+
+        <!-- STEP 1 -->
+        <div class="pbf-panel pbf-active" id="pbfp-step1">
+          <div class="pbf-step-title">Select Account Type</div>
+          <div class="pbf-step-desc">Please choose the type of account you wish to open.</div>
+          <div class="pbf-field" style="margin-bottom:24px;">
+            <label for="pbfp_app_id"><i class="fa-solid fa-hashtag" style="color:var(--cyan);margin-right:4px;font-size:10px;"></i>Application ID <span class="pbf-req">*</span></label>
+            <input type="text" id="pbfp_app_id" placeholder="e.g. PB-2025-00001" required>
+            <span class="pbf-hint">Your unique Application ID for payment reference.</span>
+            <span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Application ID is required.</span>
+          </div>
+          <div class="pbf-radio-cards">
+            <label class="pbf-radio-card pbf-selected" data-val="savings">
+              <input type="radio" name="pbfp_acct_type" value="savings" checked>
+              <div class="pbf-radio-inner"><div class="pbf-radio-dot"></div><div class="pbf-radio-text"><strong><i class="fa-solid fa-piggy-bank" style="color:var(--cyan);margin-right:5px;"></i>Savings Account</strong><span>Regular personal savings</span><em>Opening Fee: €25,000</em></div></div>
+            </label>
+            <label class="pbf-radio-card" data-val="custody">
+              <input type="radio" name="pbfp_acct_type" value="custody">
+              <div class="pbf-radio-inner"><div class="pbf-radio-dot"></div><div class="pbf-radio-text"><strong><i class="fa-solid fa-vault" style="color:var(--cyan);margin-right:5px;"></i>Custody Account</strong><span>Asset custody &amp; safekeeping</span><em>Opening Fee: €25,000</em></div></div>
+            </label>
+            <label class="pbf-radio-card" data-val="numbered">
+              <input type="radio" name="pbfp_acct_type" value="numbered">
+              <div class="pbf-radio-inner"><div class="pbf-radio-dot"></div><div class="pbf-radio-text"><strong><i class="fa-solid fa-shield-halved" style="color:var(--cyan);margin-right:5px;"></i>Numbered Account</strong><span>Anonymous, coded account</span><em>Opening Fee: €50,000</em></div></div>
+            </label>
+            <label class="pbf-radio-card" data-val="crypto">
+              <input type="radio" name="pbfp_acct_type" value="crypto">
+              <div class="pbf-radio-inner"><div class="pbf-radio-dot"></div><div class="pbf-radio-text"><strong><i class="fa-brands fa-bitcoin" style="color:var(--cyan);margin-right:5px;"></i>Cryptocurrency Account</strong><span>Digital asset banking</span><em>Opening Fee: €25,000</em></div></div>
+            </label>
+          </div>
+          <p class="pbf-hint" style="margin-top:8px;"><i class="fa-solid fa-circle-info" style="color:var(--cyan);margin-right:5px;"></i>Savings, Custody, and Numbered Accounts support KEY TESTED TELEX (KTT) transactions.</p>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="pbf-panel" id="pbfp-step2">
+          <div class="pbf-step-title">Personal Details</div>
+          <div class="pbf-step-desc"><i class="fa-solid fa-circle-info" style="color:var(--cyan);margin-right:6px;"></i>Complete all required fields in BLOCK CAPITALS.</div>
+          <div class="pbf-grid">
+            <div class="pbf-field"><label>First Name <span class="pbf-req">*</span></label><input type="text" id="pbfp_first" placeholder="FIRST NAME" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Last Name <span class="pbf-req">*</span></label><input type="text" id="pbfp_last" placeholder="LAST NAME" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Middle Name</label><input type="text" id="pbfp_middle" placeholder="MIDDLE NAME"></div>
+            <div class="pbf-field"><label>Place of Birth <span class="pbf-req">*</span></label><input type="text" id="pbfp_pob" placeholder="CITY, COUNTRY" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Date of Birth <span class="pbf-req">*</span></label><input type="date" id="pbfp_dob" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Nationality <span class="pbf-req">*</span></label><input type="text" id="pbfp_nat" placeholder="e.g. BRITISH" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Passport / ID Number <span class="pbf-req">*</span></label><input type="text" id="pbfp_passport" placeholder="PASSPORT / ID NUMBER" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Country of Issue <span class="pbf-req">*</span></label><input type="text" id="pbfp_coi" placeholder="COUNTRY OF ISSUE" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Issue Date <span class="pbf-req">*</span></label><input type="date" id="pbfp_issue" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Expiration Date <span class="pbf-req">*</span></label><input type="date" id="pbfp_expiry" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="pbf-panel" id="pbfp-step3">
+          <div class="pbf-step-title">Address &amp; Contact Information</div>
+          <div class="pbf-step-desc">Provide your residential address and contact details.</div>
+          <div class="pbf-grid">
+            <div class="pbf-field pbf-span2"><label>Home Address <span class="pbf-req">*</span></label><input type="text" id="pbfp_addr1" placeholder="ADDRESS LINE 1" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field pbf-span2"><label>Address Line 2</label><input type="text" id="pbfp_addr2" placeholder="ADDRESS LINE 2 (optional)"></div>
+            <div class="pbf-field"><label>City</label><input type="text" id="pbfp_city" placeholder="CITY"></div>
+            <div class="pbf-field"><label>State / Province</label><input type="text" id="pbfp_state" placeholder="STATE / PROVINCE"></div>
+            <div class="pbf-field"><label>Zip / Postal Code</label><input type="text" id="pbfp_zip" placeholder="ZIP CODE"></div>
+            <div class="pbf-field"><label>Country <span class="pbf-req">*</span></label><input type="text" id="pbfp_country" placeholder="COUNTRY" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Email Address <span class="pbf-req">*</span></label><input type="email" id="pbfp_email" placeholder="your@email.com" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Valid email required.</span></div>
+            <div class="pbf-field"><label>Confirm Email Address <span class="pbf-req">*</span></label><input type="email" id="pbfp_cemail" placeholder="your@email.com" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Emails must match.</span></div>
+            <div class="pbf-field"><label>Mobile No. <span class="pbf-req">*</span></label><input type="tel" id="pbfp_mobile" placeholder="+44 7000 000000" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Telephone No.</label><input type="tel" id="pbfp_tel" placeholder="+44 20 0000 0000"></div>
+            <div class="pbf-field"><label>Fax No.</label><input type="tel" id="pbfp_fax" placeholder="+44 ..."></div>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="pbf-panel" id="pbfp-step4">
+          <div class="pbf-step-title">Transaction Profile</div>
+          <div class="pbf-step-desc">Describe your expected transaction activity for compliance purposes.</div>
+          <div class="pbf-grid">
+            <div class="pbf-field pbf-span2"><label>Main countries for outgoing transfers</label><input type="text" id="pbfp_to" placeholder="e.g. UK, Germany, USA"></div>
+            <div class="pbf-field pbf-span2"><label>Main countries for incoming transfers</label><input type="text" id="pbfp_from" placeholder="e.g. France, Switzerland"></div>
+            <div class="pbf-field"><label>Estimated outgoing / month</label><input type="number" id="pbfp_out" placeholder="e.g. 5" min="0"></div>
+            <div class="pbf-field"><label>Estimated incoming / month</label><input type="number" id="pbfp_in" placeholder="e.g. 3" min="0"></div>
+            <div class="pbf-field"><label>Average value per transfer</label><input type="text" id="pbfp_avg" placeholder="e.g. €10,000"></div>
+            <div class="pbf-field"><label>Maximum value per transfer</label><input type="text" id="pbfp_max" placeholder="e.g. €100,000"></div>
+            <div class="pbf-field"><label>Currency of Initial Funding</label><input type="text" id="pbfp_fcur" placeholder="e.g. EUR / USD"></div>
+            <div class="pbf-field"><label>Account Currency <span class="pbf-req">*</span></label>
+              <select id="pbfp_acur" required>
+                <option value="">— Select Currency —</option>
+                <option value="EUR">EUR – Euro (€25,000 fee)</option>
+                <option value="USD">USD – US Dollar ($25,000 fee)</option>
+                <option value="GBP">GBP – British Pound</option>
+                <option value="CHF">CHF – Swiss Franc</option>
+              </select><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span>
+            </div>
+            <div class="pbf-field pbf-span2"><label>Account Reference Name (optional)</label><input type="text" id="pbfp_nick" placeholder="e.g. My Savings Account"></div>
+            <div class="pbf-field pbf-span2"><label>Recommended By</label><input type="text" id="pbfp_ref" placeholder="Referral name (if applicable)"></div>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="pbf-panel" id="pbfp-step5">
+          <div class="pbf-step-title">Source of Funds</div>
+          <div class="pbf-step-desc">Provide details about the origin of your initial funding.</div>
+          <div class="pbf-section-hdr">Initial Funding</div>
+          <div class="pbf-grid">
+            <div class="pbf-field"><label>Value of Initial Funding</label><input type="text" id="pbfp_fval" placeholder="e.g. €50,000"></div>
+            <div class="pbf-field"><label>Originating Bank Name</label><input type="text" id="pbfp_obank" placeholder="BANK NAME"></div>
+            <div class="pbf-field pbf-span2"><label>Originating Bank Address</label><input type="text" id="pbfp_oaddr" placeholder="BANK ADDRESS"></div>
+            <div class="pbf-field"><label>Account Name</label><input type="text" id="pbfp_oacct" placeholder="ACCOUNT HOLDER NAME"></div>
+            <div class="pbf-field"><label>Account Number</label><input type="text" id="pbfp_onum" placeholder="ACCOUNT NUMBER"></div>
+            <div class="pbf-field pbf-span2"><label>Signatory Full Name</label><input type="text" id="pbfp_osig" placeholder="FULL NAME"></div>
+            <div class="pbf-field pbf-span2"><label>How were these funds generated?</label><textarea id="pbfp_forigin" placeholder="Describe the origin of the funds..."></textarea></div>
+          </div>
+          <div class="pbf-section-hdr">Fee Payment Bank Information</div>
+          <div class="pbf-grid">
+            <div class="pbf-field"><label>Bank Name</label><input type="text" id="pbfp_fbank" placeholder="BANK NAME"></div>
+            <div class="pbf-field"><label>SWIFT / BIC Code</label><input type="text" id="pbfp_fswift" placeholder="SWIFT / BIC CODE"></div>
+            <div class="pbf-field pbf-span2"><label>Bank Address</label><input type="text" id="pbfp_fbaddr" placeholder="BANK ADDRESS"></div>
+            <div class="pbf-field"><label>Account Holder Name</label><input type="text" id="pbfp_fholder" placeholder="ACCOUNT HOLDER NAME"></div>
+            <div class="pbf-field"><label>Account Number</label><input type="text" id="pbfp_facctno" placeholder="ACCOUNT NUMBER"></div>
+            <div class="pbf-field"><label>Account Signatory Name</label><input type="text" id="pbfp_fsigsig" placeholder="SIGNATORY NAME"></div>
+          </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="pbf-panel" id="pbfp-step6">
+          <div class="pbf-step-title">KYC Uploads &amp; Payment</div>
+          <div class="pbf-step-desc">Upload your identity documents and proof of fee payment.</div>
+          <div class="pbf-coll" id="pbfp-kyc-coll">
+            <div class="pbf-coll-hdr" onclick="pbfToggleColl(this)"><span><i class="fa-solid fa-circle-info" style="color:var(--cyan);margin-right:8px;"></i>KYC/AML Documentation Note</span><i class="fa-solid fa-chevron-down pbf-coll-arrow"></i></div>
+            <div class="pbf-coll-body">Please ensure all documents are clear and valid. Incomplete or inconsistent information may delay processing or result in the application being declined.</div>
+          </div>
+          <div class="pbf-section-hdr"><i class="fa-solid fa-passport" style="color:var(--cyan);margin-right:6px;"></i>Passport Upload</div>
+          <div class="pbf-field">
+            <label>Full Color Passport Photo <span class="pbf-req">*</span></label>
+            <div class="pbf-upload" id="pbfp-pp-zone" onclick="document.getElementById('pbfp_pp').click()">
+              <div class="pbf-upload-icon"><i class="fa-solid fa-passport"></i></div>
+              <div class="pbf-upload-lbl">Click or drag to upload passport</div>
+              <div class="pbf-upload-hint">JPEG, PNG or PDF — Max 10MB</div>
+              <div class="pbf-upload-fname" id="pbfp-pp-name"></div>
+              <input type="file" id="pbfp_pp" name="pbfp_pp" accept=".jpg,.jpeg,.png,.pdf" onchange="pbfFileChange(this,'pbfp-pp-name','pbfp-pp-zone')">
+            </div>
+            <span id="pbfp-pp-err" class="pbf-err" style="display:none;"><i class="fa-solid fa-circle-exclamation"></i>Passport upload is required.</span>
+          </div>
+          <div class="pbf-section-hdr" style="margin-top:28px;"><i class="fa-solid fa-money-bill-transfer" style="color:var(--cyan);margin-right:6px;"></i>Payment Instructions</div>
+          <div class="pbf-infobox">
+            <h4><i class="fa-solid fa-coins"></i> Account Opening Fee</h4>
+            <ul>
+              <li>€25,000 – Euro / Custody / Cryptocurrency Account</li>
+              <li>$25,000 – USD Account</li>
+              <li>€50,000 – Numbered Account</li>
+            </ul>
+          </div>
+          <div class="pbf-infobox pbf-purple">
+            <h4><i class="fa-solid fa-building-columns"></i> SWIFT Payment Details</h4>
+            <p><strong>EUR:</strong> Wise Europe · TRWIBEB1XXX · IBAN: BE31905717979455</p>
+            <p><strong>USD:</strong> Wise US Inc. · TRWIUS35XXX · Acc: 205414015428310</p>
+            <p><strong>Name:</strong> PROMINENCE CLIENT MANAGEMENT</p>
+            <p><strong>Ref:</strong> Application ID | Onboarding and Compliance Processing Fee</p>
+            <h4 style="margin-top:14px;"><i class="fa-brands fa-bitcoin"></i> Crypto (USDT TRC20)</h4>
+            <p style="font-family:monospace;font-size:13px;word-break:break-all;">TPYjSzK3BbZRZAVhBoRZcdyzKpQ9NN6S6Y</p>
+          </div>
+          <div class="pbf-warn"><span class="pbf-warn-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><span><strong>IMPORTANT:</strong> KTT / Telex are NOT accepted for the opening fee payment.</span></div>
+          <div class="pbf-section-hdr" style="margin-top:24px;"><i class="fa-solid fa-receipt" style="color:var(--cyan);margin-right:6px;"></i>Proof of Payment Upload</div>
+          <div class="pbf-field">
+            <label>Full Color Payment Proof <span class="pbf-req">*</span></label>
+            <div class="pbf-upload" id="pbfp-pay-zone" onclick="document.getElementById('pbfp_pay').click()">
+              <div class="pbf-upload-icon"><i class="fa-solid fa-credit-card"></i></div>
+              <div class="pbf-upload-lbl">Click or drag to upload proof of payment</div>
+              <div class="pbf-upload-hint">JPEG, PNG or PDF — Max 10MB</div>
+              <div class="pbf-upload-fname" id="pbfp-pay-name"></div>
+              <input type="file" id="pbfp_pay" name="pbfp_pay" accept=".jpg,.jpeg,.png,.pdf" onchange="pbfFileChange(this,'pbfp-pay-name','pbfp-pay-zone')">
+            </div>
+            <span id="pbfp-pay-err" class="pbf-err" style="display:none;"><i class="fa-solid fa-circle-exclamation"></i>Payment proof is required.</span>
+          </div>
+          <div class="pbf-coll" id="pbfp-3p-coll" style="margin-top:20px;">
+            <div class="pbf-coll-hdr" onclick="pbfToggleColl(this)"><span>Third-Party Onboarding and Payment Notice</span><i class="fa-solid fa-chevron-down pbf-coll-arrow"></i></div>
+            <div class="pbf-coll-body">This application may be supported by Prominence Client Management (PCM), a <strong>separate legal entity</strong> acting as an independent introducer. PCM is <strong>not a bank</strong>. Prominence Bank alone determines whether to approve an application. Any Account Opening Fee paid to PCM is a <strong>service fee</strong> and is <strong>not a deposit</strong>.</div>
+          </div>
+        </div>
+
+        <!-- STEP 7 -->
+        <div class="pbf-panel" id="pbfp-step7">
+          <div class="pbf-step-title">Review &amp; Submit</div>
+          <div class="pbf-step-desc">Review your information carefully before submitting.</div>
+          <div class="pbf-review-section"><h4><i class="fa-solid fa-wallet" style="color:var(--cyan);margin-right:7px;"></i>Account Information</h4>
+            <table class="pbf-review-tbl">
+              <tr><td>Application ID</td><td id="pbfp-rv-id">—</td></tr>
+              <tr><td>Account Type</td><td id="pbfp-rv-type">—</td></tr>
+              <tr><td>Account Currency</td><td id="pbfp-rv-cur">—</td></tr>
+            </table>
+          </div>
+          <div class="pbf-review-section"><h4><i class="fa-solid fa-user" style="color:var(--cyan);margin-right:7px;"></i>Personal Details</h4>
+            <table class="pbf-review-tbl">
+              <tr><td>Full Name</td><td id="pbfp-rv-name">—</td></tr>
+              <tr><td>Date of Birth</td><td id="pbfp-rv-dob">—</td></tr>
+              <tr><td>Nationality</td><td id="pbfp-rv-nat">—</td></tr>
+              <tr><td>Passport / ID No.</td><td id="pbfp-rv-pp">—</td></tr>
+            </table>
+          </div>
+          <div class="pbf-review-section"><h4><i class="fa-solid fa-envelope" style="color:var(--cyan);margin-right:7px;"></i>Contact Details</h4>
+            <table class="pbf-review-tbl">
+              <tr><td>Email</td><td id="pbfp-rv-email">—</td></tr>
+              <tr><td>Mobile</td><td id="pbfp-rv-mobile">—</td></tr>
+              <tr><td>Country</td><td id="pbfp-rv-country">—</td></tr>
+            </table>
+          </div>
+          <div class="pbf-coll" id="pbfp-agreed-coll">
+            <div class="pbf-coll-hdr" onclick="pbfToggleColl(this)"><span><i class="fa-solid fa-scale-balanced" style="color:var(--cyan);margin-right:8px;"></i>Agreed and Attested — Click to expand / view terms</span><i class="fa-solid fa-chevron-down pbf-coll-arrow"></i></div>
+            <div class="pbf-coll-body" style="max-height:260px;overflow-y:auto;">By signing and submitting this Personal Bank Account Application, the Applicant(s) acknowledge(s) and irrevocably agree(s) to all terms including payment instructions, account requirements (minimum balance $/€ 5,000), transaction profile obligations, AML/KYC compliance, data processing terms, and account retention provisions under the ETMO framework. Payment via KTT/TELEX is strictly prohibited for the account opening fee.</div>
+          </div>
+          <div class="pbf-cb-row">
+            <input type="checkbox" id="pbfp_agree" required>
+            <label for="pbfp_agree">I confirm that I have read and agree to the "AGREED AND ATTESTED" section, including the payment/refund terms and the Bank's account retention and record-keeping provisions. <span class="pbf-req">*</span></label>
+          </div>
+          <div class="pbf-grid" style="margin-top:16px;">
+            <div class="pbf-field"><label>Full Legal Name <span class="pbf-req">*</span></label><input type="text" id="pbfp_signame" placeholder="FULL LEGAL NAME" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Date <span class="pbf-req">*</span></label><input type="date" id="pbfp_sigdate" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+          </div>
+          <div class="pbf-field" style="margin-top:20px;">
+            <label>Signature <span class="pbf-req">*</span></label>
+            <div class="pbf-sig-wrap"><canvas id="pbfp_sigcanvas" height="120"></canvas><div class="pbf-sig-ph" id="pbfp_sigph"><i class="fa-solid fa-signature"></i>Sign here using mouse or touch</div></div>
+            <div class="pbf-sig-actions">
+              <button class="pbf-sig-clear" onclick="pbfClearSig('pbfp_sigcanvas','pbfp_sigph')"><i class="fa-solid fa-eraser"></i>Clear signature</button>
+            </div>
+            <span id="pbfp-sig-err" class="pbf-err" style="display:none;margin-top:4px;"><i class="fa-solid fa-circle-exclamation"></i>Signature is required.</span>
+          </div>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="pbf-panel" id="pbfp-success">
+          <div class="pbf-success">
+            <div class="pbf-success-icon"><i class="fa-solid fa-check"></i></div>
+            <h2>Application Submitted Successfully</h2>
+            <p>Thank you. Your Personal Bank Account application has been received and is under review. Please check your email for next steps. Ensure your fee payment references your Application ID.</p>
+            <div class="pbf-success-ref"><i class="fa-solid fa-clock" style="margin-right:7px;color:var(--cyan-dim);"></i>Expected review time: 24–48 business hours</div>
+          </div>
+        </div>
+
+        <!-- NAV -->
+        <div class="pbf-form-nav" id="pbfp-nav">
+          <div>
+            <button class="pbf-btn pbf-btn-secondary" id="pbfp-back" style="display:none;" onclick="pbfGo('pbfp', -1)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          </div>
+          <div class="pbf-form-nav-right">
+            <button class="pbf-save-link" onclick="pbfSave()"><i class="fa-regular fa-floppy-disk"></i> Save &amp; Continue Later</button>
+            <button class="pbf-btn pbf-btn-primary" id="pbfp-next" onclick="pbfGo('pbfp', 1)">Next: Personal Details <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="pbf-btn pbf-btn-submit" id="pbfp-submit" style="display:none;" onclick="pbfSubmit('pbfp', 7)">Submit Application <i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+
+      </div><!-- .pbf-card -->
+    </div><!-- #pbf-personal -->
+  </div><!-- #tab-personal -->
+
+  <!-- ================================================================
+       BUSINESS FORM
+       ================================================================ -->
+  <div class="pb-tab-panel" id="tab-business">
+    <div class="pbf-wrap" id="pbf-business">
+
+      <div class="pbf-step-nav">
+        <div class="pbf-step-btn pbf-active" data-step="1"><span class="pbf-step-num">1</span> Account Type</div>
+        <div class="pbf-step-btn" data-step="2"><span class="pbf-step-num">2</span> Company Details</div>
+        <div class="pbf-step-btn" data-step="3"><span class="pbf-step-num">3</span> Transaction Profile</div>
+        <div class="pbf-step-btn" data-step="4"><span class="pbf-step-num">4</span> Authorized Signatory</div>
+        <div class="pbf-step-btn" data-step="5"><span class="pbf-step-num">5</span> Director &amp; UBO</div>
+        <div class="pbf-step-btn" data-step="6"><span class="pbf-step-num">6</span> Source of Funds</div>
+        <div class="pbf-step-btn" data-step="7"><span class="pbf-step-num">7</span> KYC Uploads</div>
+        <div class="pbf-step-btn" data-step="8"><span class="pbf-step-num">8</span> Review &amp; Submit</div>
+      </div>
+
+      <div class="pbf-progress-wrap">
+        <div class="pbf-progress-info">
+          <span class="pbf-step-lbl">Step 1 of 8</span>
+          <span class="pbf-pct-lbl">12% Complete</span>
+        </div>
+        <div class="pbf-progress-track"><div class="pbf-progress-fill" style="width:12%"></div></div>
+      </div>
+
+      <div class="pbf-card">
+
+        <!-- STEP 1 -->
+        <div class="pbf-panel pbf-active" id="pbfb-step1">
+          <div class="pbf-step-title">Select Account Type</div>
+          <div class="pbf-step-desc">Choose the type of corporate account you wish to open.</div>
+          <div class="pbf-field" style="margin-bottom:24px;">
+            <label for="pbfb_app_id"><i class="fa-solid fa-hashtag" style="color:var(--cyan);margin-right:4px;font-size:10px;"></i>Application ID <span class="pbf-req">*</span></label>
+            <input type="text" id="pbfb_app_id" placeholder="e.g. BIZ-2025-00001" required>
+            <span class="pbf-hint">Your unique Application ID for payment reference.</span>
+            <span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Application ID is required.</span>
+          </div>
+          <div class="pbf-radio-cards">
+            <label class="pbf-radio-card pbf-selected" data-val="savings"><input type="radio" name="pbfb_acct_type" value="savings" checked><div class="pbf-radio-inner"><div class="pbf-radio-dot"></div><div class="pbf-radio-text"><strong><i class="fa-solid fa-piggy-bank" style="color:var(--cyan);margin-right:5px;"></i>Savings Account</strong><span>Corporate savings</span><em>Opening Fee: €25,000</em></div></div></label>
+            <label class="pbf-radio-card" data-val="custody"><input type="radio" name="pbfb_acct_type" value="custody"><div class="pbf-radio-inner"><div class="pbf-radio-dot"></div><div class="pbf-radio-text"><strong><i class="fa-solid fa-vault" style="color:var(--cyan);margin-right:5px;"></i>Custody Account</strong><span>Asset custody &amp; safekeeping</span><em>Opening Fee: €25,000</em></div></div></label>
+            <label class="pbf-radio-card" data-val="numbered"><input type="radio" name="pbfb_acct_type" value="numbered"><div class="pbf-radio-inner"><div class="pbf-radio-dot"></div><div class="pbf-radio-text"><strong><i class="fa-solid fa-shield-halved" style="color:var(--cyan);margin-right:5px;"></i>Numbered Account</strong><span>Anonymous coded account</span><em>Opening Fee: €50,000</em></div></div></label>
+            <label class="pbf-radio-card" data-val="crypto"><input type="radio" name="pbfb_acct_type" value="crypto"><div class="pbf-radio-inner"><div class="pbf-radio-dot"></div><div class="pbf-radio-text"><strong><i class="fa-brands fa-bitcoin" style="color:var(--cyan);margin-right:5px;"></i>Cryptocurrency Account</strong><span>Digital asset banking</span><em>Opening Fee: €25,000</em></div></div></label>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="pbf-panel" id="pbfb-step2">
+          <div class="pbf-step-title">Company Details</div>
+          <div class="pbf-step-desc">Enter your company's registered information.</div>
+          <div class="pbf-grid">
+            <div class="pbf-field pbf-span2"><label>Company Name <span class="pbf-req">*</span></label><input type="text" id="pbfb_coname" placeholder="REGISTERED COMPANY NAME" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field pbf-span2"><label>Registered Address <span class="pbf-req">*</span></label><input type="text" id="pbfb_raddr1" placeholder="ADDRESS LINE 1" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field pbf-span2"><label>Registered Address Line 2</label><input type="text" id="pbfb_raddr2" placeholder="ADDRESS LINE 2"></div>
+            <div class="pbf-field"><label>City</label><input type="text" id="pbfb_rcity" placeholder="CITY"></div>
+            <div class="pbf-field"><label>State</label><input type="text" id="pbfb_rstate" placeholder="STATE"></div>
+            <div class="pbf-field"><label>Zip Code</label><input type="text" id="pbfb_rzip" placeholder="ZIP CODE"></div>
+            <div class="pbf-field"><label>Country <span class="pbf-req">*</span></label><input type="text" id="pbfb_rcountry" placeholder="COUNTRY" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Telephone No. <span class="pbf-req">*</span></label><input type="tel" id="pbfb_rtel" placeholder="+44 ..." required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Company Registration No.</label><input type="text" id="pbfb_regno" placeholder="REGISTRATION NUMBER"></div>
+            <div class="pbf-field"><label>Date of Incorporation <span class="pbf-req">*</span></label><input type="date" id="pbfb_incdate" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Tax ID / VAT Number</label><input type="text" id="pbfb_taxid" placeholder="TAX ID / VAT"></div>
+            <div class="pbf-field"><label>Company Website</label><input type="url" id="pbfb_website" placeholder="https://company.com"></div>
+            <div class="pbf-field"><label>Company Email <span class="pbf-req">*</span></label><input type="email" id="pbfb_cemail" placeholder="info@company.com" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field pbf-span2"><label>Primary Business Activity</label><textarea id="pbfb_activity" placeholder="Describe your company's primary business activities..."></textarea></div>
+          </div>
+          <div class="pbf-section-hdr"><i class="fa-solid fa-file-certificate" style="color:var(--cyan);margin-right:6px;"></i>Company Registration Certificate</div>
+          <div class="pbf-field">
+            <label>Full Color Copy of Registration Certificate <span class="pbf-req">*</span></label>
+            <div class="pbf-upload" id="pbfb-cert-zone" onclick="document.getElementById('pbfb_cert').click()">
+              <div class="pbf-upload-icon"><i class="fa-solid fa-building"></i></div>
+              <div class="pbf-upload-lbl">Click to upload certificate</div>
+              <div class="pbf-upload-hint">JPEG, PNG or PDF — Max 10MB</div>
+              <div class="pbf-upload-fname" id="pbfb-cert-name"></div>
+              <input type="file" id="pbfb_cert" name="pbfb_cert" accept=".jpg,.jpeg,.png,.pdf" onchange="pbfFileChange(this,'pbfb-cert-name','pbfb-cert-zone')">
+            </div>
+            <span id="pbfb-cert-err" class="pbf-err" style="display:none;"><i class="fa-solid fa-circle-exclamation"></i>Certificate is required.</span>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="pbf-panel" id="pbfb-step3">
+          <div class="pbf-step-title">Transaction Profile</div>
+          <div class="pbf-step-desc">Describe your company's expected transaction activity.</div>
+          <div class="pbf-grid">
+            <div class="pbf-field pbf-span2"><label>Countries for outgoing transfers</label><input type="text" id="pbfb_tto" placeholder="e.g. UK, Germany, USA"></div>
+            <div class="pbf-field pbf-span2"><label>Countries for incoming transfers</label><input type="text" id="pbfb_tfrom" placeholder="e.g. France, Switzerland"></div>
+            <div class="pbf-field"><label>Estimated outgoing / month</label><input type="number" id="pbfb_tout" placeholder="e.g. 10" min="0"></div>
+            <div class="pbf-field"><label>Estimated incoming / month</label><input type="number" id="pbfb_tin" placeholder="e.g. 5" min="0"></div>
+            <div class="pbf-field"><label>Average value per transfer</label><input type="text" id="pbfb_tavg" placeholder="e.g. €50,000"></div>
+            <div class="pbf-field"><label>Maximum value per transfer</label><input type="text" id="pbfb_tmax" placeholder="e.g. €500,000"></div>
+            <div class="pbf-field"><label>Account Currency <span class="pbf-req">*</span></label>
+              <select id="pbfb_acur" required>
+                <option value="">— Select Currency —</option>
+                <option value="EUR">EUR – Euro</option>
+                <option value="USD">USD – US Dollar</option>
+                <option value="GBP">GBP – British Pound</option>
+                <option value="CHF">CHF – Swiss Franc</option>
+              </select><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span>
+            </div>
+            <div class="pbf-field"><label>Account Reference Name</label><input type="text" id="pbfb_nick" placeholder="e.g. Operating Account"></div>
+            <div class="pbf-field pbf-span2"><label>Recommended By</label><input type="text" id="pbfb_ref" placeholder="Referral name"></div>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="pbf-panel" id="pbfb-step4">
+          <div class="pbf-step-title">Authorized Signatory Details</div>
+          <div class="pbf-step-desc">Details of the person authorized to sign on behalf of the company.</div>
+          <div class="pbf-grid">
+            <div class="pbf-field"><label>First Name <span class="pbf-req">*</span></label><input type="text" id="pbfb_sfirst" placeholder="FIRST NAME" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Last Name <span class="pbf-req">*</span></label><input type="text" id="pbfb_slast" placeholder="LAST NAME" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Middle Name</label><input type="text" id="pbfb_smid" placeholder="MIDDLE NAME"></div>
+            <div class="pbf-field"><label>Nationality <span class="pbf-req">*</span></label><input type="text" id="pbfb_snat" placeholder="NATIONALITY" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field pbf-span2"><label>Address <span class="pbf-req">*</span></label><input type="text" id="pbfb_saddr" placeholder="ADDRESS LINE 1" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field pbf-span2"><label>Address Line 2</label><input type="text" id="pbfb_saddr2" placeholder="ADDRESS LINE 2"></div>
+            <div class="pbf-field"><label>City</label><input type="text" id="pbfb_scity" placeholder="CITY"></div>
+            <div class="pbf-field"><label>State</label><input type="text" id="pbfb_sstate" placeholder="STATE"></div>
+            <div class="pbf-field"><label>Zip Code</label><input type="text" id="pbfb_szip" placeholder="ZIP CODE"></div>
+            <div class="pbf-field"><label>Country <span class="pbf-req">*</span></label><input type="text" id="pbfb_scountry" placeholder="COUNTRY" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Passport/ID No. <span class="pbf-req">*</span></label><input type="text" id="pbfb_spassport" placeholder="PASSPORT / ID NO." required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Passport Issue Date <span class="pbf-req">*</span></label><input type="date" id="pbfb_sissue" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Passport Expiry Date <span class="pbf-req">*</span></label><input type="date" id="pbfb_sexpiry" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Telephone <span class="pbf-req">*</span></label><input type="tel" id="pbfb_stel" placeholder="+44 ..." required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Fax No.</label><input type="tel" id="pbfb_sfax" placeholder="+44 ..."></div>
+            <div class="pbf-field"><label>Email Address <span class="pbf-req">*</span></label><input type="email" id="pbfb_semail" placeholder="signatory@email.com" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Confirm Email <span class="pbf-req">*</span></label><input type="email" id="pbfb_scemail" placeholder="signatory@email.com" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Emails must match.</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="pbf-panel" id="pbfb-step5">
+          <div class="pbf-step-title">Director &amp; Ultimate Beneficial Owner</div>
+          <div class="pbf-step-desc">Provide details of the company director and UBO.</div>
+          <div class="pbf-section-hdr"><i class="fa-solid fa-user-tie" style="color:var(--cyan);margin-right:6px;"></i>Director</div>
+          <div class="pbf-grid">
+            <div class="pbf-field"><label>First Name <span class="pbf-req">*</span></label><input type="text" id="pbfb_dfirst" placeholder="FIRST NAME" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Last Name <span class="pbf-req">*</span></label><input type="text" id="pbfb_dlast" placeholder="LAST NAME" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Middle Name</label><input type="text" id="pbfb_dmid" placeholder="MIDDLE NAME"></div>
+            <div class="pbf-field"><label>Nationality <span class="pbf-req">*</span></label><input type="text" id="pbfb_dnat" placeholder="NATIONALITY" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Passport/ID No. <span class="pbf-req">*</span></label><input type="text" id="pbfb_dpassport" placeholder="PASSPORT / ID NO." required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Passport Issue Date <span class="pbf-req">*</span></label><input type="date" id="pbfb_dissue" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Passport Expiry Date <span class="pbf-req">*</span></label><input type="date" id="pbfb_dexpiry" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Phone No. <span class="pbf-req">*</span></label><input type="tel" id="pbfb_dphone" placeholder="+44 ..." required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Email <span class="pbf-req">*</span></label><input type="email" id="pbfb_demail" placeholder="director@company.com" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field pbf-span2"><label>Address</label><input type="text" id="pbfb_daddr" placeholder="ADDRESS"></div>
+          </div>
+          <div class="pbf-section-hdr"><i class="fa-solid fa-chart-pie" style="color:var(--cyan);margin-right:6px;"></i>Ultimate Beneficial Owner (UBO)</div>
+          <div class="pbf-grid">
+            <div class="pbf-field"><label>Share (%) <span class="pbf-req">*</span></label><input type="number" id="pbfb_ushare" placeholder="e.g. 100" min="0" max="100" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>First Name <span class="pbf-req">*</span></label><input type="text" id="pbfb_ufirst" placeholder="FIRST NAME" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Last Name <span class="pbf-req">*</span></label><input type="text" id="pbfb_ulast" placeholder="LAST NAME" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Middle Name</label><input type="text" id="pbfb_umid" placeholder="MIDDLE NAME"></div>
+            <div class="pbf-field"><label>Nationality <span class="pbf-req">*</span></label><input type="text" id="pbfb_unat" placeholder="NATIONALITY" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Passport/ID No. <span class="pbf-req">*</span></label><input type="text" id="pbfb_upassport" placeholder="PASSPORT / ID NO." required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Passport Issue Date <span class="pbf-req">*</span></label><input type="date" id="pbfb_uissue" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Passport Expiry Date <span class="pbf-req">*</span></label><input type="date" id="pbfb_uexpiry" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Phone No. <span class="pbf-req">*</span></label><input type="tel" id="pbfb_uphone" placeholder="+44 ..." required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Email <span class="pbf-req">*</span></label><input type="email" id="pbfb_uemail" placeholder="ubo@company.com" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field pbf-span2"><label>Address</label><input type="text" id="pbfb_uaddr" placeholder="ADDRESS"></div>
+          </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="pbf-panel" id="pbfb-step6">
+          <div class="pbf-step-title">Source of Funds</div>
+          <div class="pbf-step-desc">Details about the origin of your initial corporate funding.</div>
+          <div class="pbf-grid">
+            <div class="pbf-field"><label>Value of Initial Funding</label><input type="text" id="pbfb_fval" placeholder="e.g. €100,000"></div>
+            <div class="pbf-field"><label>Currency</label><input type="text" id="pbfb_fcur" placeholder="e.g. EUR / USD"></div>
+            <div class="pbf-field"><label>Originating Bank Name</label><input type="text" id="pbfb_obank" placeholder="BANK NAME"></div>
+            <div class="pbf-field pbf-span2"><label>Originating Bank Address</label><input type="text" id="pbfb_obaddr" placeholder="BANK ADDRESS"></div>
+            <div class="pbf-field"><label>Account Name</label><input type="text" id="pbfb_oacct" placeholder="ACCOUNT NAME"></div>
+            <div class="pbf-field"><label>Account Number</label><input type="text" id="pbfb_oanum" placeholder="ACCOUNT NUMBER"></div>
+            <div class="pbf-field pbf-span2"><label>Signatory</label><input type="text" id="pbfb_osig" placeholder="SIGNATORY FULL NAME"></div>
+            <div class="pbf-field pbf-span2"><label>How were these funds generated?</label><textarea id="pbfb_fdesc" placeholder="Describe the source of funds..."></textarea></div>
+          </div>
+        </div>
+
+        <!-- STEP 7 -->
+        <div class="pbf-panel" id="pbfb-step7">
+          <div class="pbf-step-title">KYC Uploads &amp; Payment</div>
+          <div class="pbf-step-desc">Upload required documents and proof of fee payment.</div>
+          <div class="pbf-coll">
+            <div class="pbf-coll-hdr" onclick="pbfToggleColl(this)"><span><i class="fa-solid fa-circle-info" style="color:var(--cyan);margin-right:8px;"></i>KYC/AML Documentation Note</span><i class="fa-solid fa-chevron-down pbf-coll-arrow"></i></div>
+            <div class="pbf-coll-body">Please ensure all documents are clear and valid. Prominence Bank may request additional documentation at any time.</div>
+          </div>
+          <div class="pbf-section-hdr"><i class="fa-solid fa-passport" style="color:var(--cyan);margin-right:6px;"></i>Passport Upload</div>
+          <div class="pbf-field">
+            <label>Full Color Passport Photo <span class="pbf-req">*</span></label>
+            <div class="pbf-upload" id="pbfb-pp-zone" onclick="document.getElementById('pbfb_pp').click()">
+              <div class="pbf-upload-icon"><i class="fa-solid fa-passport"></i></div>
+              <div class="pbf-upload-lbl">Click to upload passport</div>
+              <div class="pbf-upload-hint">JPEG, PNG or PDF — Max 10MB</div>
+              <div class="pbf-upload-fname" id="pbfb-pp-name"></div>
+              <input type="file" id="pbfb_pp" name="pbfb_pp" accept=".jpg,.jpeg,.png,.pdf" onchange="pbfFileChange(this,'pbfb-pp-name','pbfb-pp-zone')">
+            </div>
+            <span id="pbfb-pp-err" class="pbf-err" style="display:none;"><i class="fa-solid fa-circle-exclamation"></i>Passport is required.</span>
+          </div>
+          <div class="pbf-section-hdr" style="margin-top:28px;"><i class="fa-solid fa-money-bill-transfer" style="color:var(--cyan);margin-right:6px;"></i>Payment Instructions</div>
+          <div class="pbf-infobox">
+            <h4><i class="fa-solid fa-coins"></i> Account Opening Fee</h4>
+            <ul>
+              <li>€25,000 – Euro / Custody / Cryptocurrency</li>
+              <li>$25,000 – USD Account</li>
+              <li>€50,000 – Numbered Account</li>
+            </ul>
+            <p style="margin-top:10px;"><strong>Minimum Balance:</strong> $/€ 10,000 at all times.</p>
+          </div>
+          <div class="pbf-infobox pbf-purple">
+            <h4><i class="fa-solid fa-building-columns"></i> SWIFT Payment Details</h4>
+            <p><strong>EUR:</strong> Wise Europe · TRWIBEB1XXX · IBAN: BE31905717979455</p>
+            <p><strong>USD:</strong> Wise US Inc. · TRWIUS35XXX · Acc: 205414015428310</p>
+            <p><strong>Name:</strong> PROMINENCE CLIENT MANAGEMENT</p>
+            <p><strong>Ref:</strong> Application ID | Onboarding and Compliance Processing Fee</p>
+            <h4 style="margin-top:14px;"><i class="fa-brands fa-bitcoin"></i> Crypto (USDT TRC20)</h4>
+            <p style="font-family:monospace;font-size:13px;word-break:break-all;">TPYjSzK3BbZRZAVhBoRZcdyzKpQ9NN6S6Y</p>
+          </div>
+          <div class="pbf-warn"><span class="pbf-warn-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><span><strong>IMPORTANT:</strong> KTT / Telex are NOT accepted for the opening fee payment.</span></div>
+          <div class="pbf-section-hdr" style="margin-top:24px;"><i class="fa-solid fa-receipt" style="color:var(--cyan);margin-right:6px;"></i>Proof of Payment Upload</div>
+          <div class="pbf-field">
+            <label>Full Color Payment Proof <span class="pbf-req">*</span></label>
+            <div class="pbf-upload" id="pbfb-pay-zone" onclick="document.getElementById('pbfb_pay').click()">
+              <div class="pbf-upload-icon"><i class="fa-solid fa-credit-card"></i></div>
+              <div class="pbf-upload-lbl">Click to upload proof of payment</div>
+              <div class="pbf-upload-hint">JPEG, PNG or PDF — Max 10MB</div>
+              <div class="pbf-upload-fname" id="pbfb-pay-name"></div>
+              <input type="file" id="pbfb_pay" name="pbfb_pay" accept=".jpg,.jpeg,.png,.pdf" onchange="pbfFileChange(this,'pbfb-pay-name','pbfb-pay-zone')">
+            </div>
+            <span id="pbfb-pay-err" class="pbf-err" style="display:none;"><i class="fa-solid fa-circle-exclamation"></i>Payment proof is required.</span>
+          </div>
+        </div>
+
+        <!-- STEP 8 -->
+        <div class="pbf-panel" id="pbfb-step8">
+          <div class="pbf-step-title">Review &amp; Submit</div>
+          <div class="pbf-step-desc">Review your information carefully before submitting.</div>
+          <div class="pbf-review-section"><h4><i class="fa-solid fa-wallet" style="color:var(--cyan);margin-right:7px;"></i>Account Information</h4>
+            <table class="pbf-review-tbl">
+              <tr><td>Application ID</td><td id="pbfb-rv-id">—</td></tr>
+              <tr><td>Account Type</td><td id="pbfb-rv-type">—</td></tr>
+              <tr><td>Account Currency</td><td id="pbfb-rv-cur">—</td></tr>
+            </table>
+          </div>
+          <div class="pbf-review-section"><h4><i class="fa-solid fa-building" style="color:var(--cyan);margin-right:7px;"></i>Company Details</h4>
+            <table class="pbf-review-tbl">
+              <tr><td>Company Name</td><td id="pbfb-rv-co">—</td></tr>
+              <tr><td>Country</td><td id="pbfb-rv-country">—</td></tr>
+              <tr><td>Company Email</td><td id="pbfb-rv-cemail">—</td></tr>
+              <tr><td>Date of Incorporation</td><td id="pbfb-rv-inc">—</td></tr>
+            </table>
+          </div>
+          <div class="pbf-review-section"><h4><i class="fa-solid fa-user-pen" style="color:var(--cyan);margin-right:7px;"></i>Authorized Signatory</h4>
+            <table class="pbf-review-tbl">
+              <tr><td>Full Name</td><td id="pbfb-rv-sname">—</td></tr>
+              <tr><td>Nationality</td><td id="pbfb-rv-snat">—</td></tr>
+              <tr><td>Email</td><td id="pbfb-rv-semail">—</td></tr>
+            </table>
+          </div>
+          <div class="pbf-coll" id="pbfb-agreed-coll">
+            <div class="pbf-coll-hdr" onclick="pbfToggleColl(this)"><span><i class="fa-solid fa-scale-balanced" style="color:var(--cyan);margin-right:8px;"></i>Agreed and Attested — Click to expand / view terms</span><i class="fa-solid fa-chevron-down pbf-coll-arrow"></i></div>
+            <div class="pbf-coll-body" style="max-height:260px;overflow-y:auto;">By signing and submitting this Business Bank Account Application, the Applicant(s) irrevocably agree(s) to all terms including payment instructions, minimum balance of $/€ 10,000, transaction profile obligations, AML/KYC compliance, data processing, and account retention provisions under the ETMO framework.</div>
+          </div>
+          <div class="pbf-cb-row">
+            <input type="checkbox" id="pbfb_agree" required>
+            <label for="pbfb_agree">I confirm that I have read and agree to the "AGREED AND ATTESTED" section. <span class="pbf-req">*</span></label>
+          </div>
+          <div class="pbf-grid" style="margin-top:16px;">
+            <div class="pbf-field"><label>Full Legal Name <span class="pbf-req">*</span></label><input type="text" id="pbfb_signame" placeholder="FULL LEGAL NAME" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+            <div class="pbf-field"><label>Date <span class="pbf-req">*</span></label><input type="date" id="pbfb_sigdate" required><span class="pbf-err"><i class="fa-solid fa-circle-exclamation"></i>Required.</span></div>
+          </div>
+          <div class="pbf-field" style="margin-top:20px;">
+            <label>Signature <span class="pbf-req">*</span></label>
+            <div class="pbf-sig-wrap"><canvas id="pbfb_sigcanvas" height="120"></canvas><div class="pbf-sig-ph" id="pbfb_sigph"><i class="fa-solid fa-signature"></i>Sign here using mouse or touch</div></div>
+            <div class="pbf-sig-actions">
+              <button class="pbf-sig-clear" onclick="pbfClearSig('pbfb_sigcanvas','pbfb_sigph')"><i class="fa-solid fa-eraser"></i>Clear signature</button>
+            </div>
+            <span id="pbfb-sig-err" class="pbf-err" style="display:none;margin-top:4px;"><i class="fa-solid fa-circle-exclamation"></i>Signature is required.</span>
+          </div>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="pbf-panel" id="pbfb-success">
+          <div class="pbf-success">
+            <div class="pbf-success-icon"><i class="fa-solid fa-check"></i></div>
+            <h2>Application Submitted Successfully</h2>
+            <p>Thank you. Your Business Bank Account application has been received. Please check your email for next steps and ensure your fee payment references your Application ID.</p>
+            <div class="pbf-success-ref"><i class="fa-solid fa-clock" style="margin-right:7px;color:var(--cyan-dim);"></i>Expected review time: 24–48 business hours</div>
+          </div>
+        </div>
+
+        <!-- NAV -->
+        <div class="pbf-form-nav" id="pbfb-nav">
+          <div>
+            <button class="pbf-btn pbf-btn-secondary" id="pbfb-back" style="display:none;" onclick="pbfGo('pbfb', -1)"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          </div>
+          <div class="pbf-form-nav-right">
+            <button class="pbf-save-link" onclick="pbfSave()"><i class="fa-regular fa-floppy-disk"></i> Save &amp; Continue Later</button>
+            <button class="pbf-btn pbf-btn-primary" id="pbfb-next" onclick="pbfGo('pbfb', 1)">Next: Company Details <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="pbf-btn pbf-btn-submit" id="pbfb-submit" style="display:none;" onclick="pbfSubmit('pbfb', 8)">Submit Application <i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+
+      </div><!-- .pbf-card -->
+    </div><!-- #pbf-business -->
+  </div><!-- #tab-business -->
+
+</main>
+
+<!-- FOOTER -->
+<div class="site-footer">
+  <div class="footer-logo">PROMINENCE BANK</div>
+  <div class="footer-info">
+    ETMO Licensed Entity &nbsp;·&nbsp; License No. 05052025-A &nbsp;·&nbsp; +44 20 8895 6493<br>
+    helpdesk@prominencebank.com &nbsp;·&nbsp; ETMO (Extraterritorial Trade Mission Office)
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-copy">© 2025 PROMINENCE BANK · ALL RIGHTS RESERVED · PRIVACY POLICY</div>
+</div>
+
+<script>
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+function pbShowTab(name, btn) {
+  document.querySelectorAll('.pb-tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.pb-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ============================================================
+// FORM ENGINE — runs twice: once for personal, once for business
+// ============================================================
+(function pbfInit(pfx, total, nextLabels) {
+  var cur = 1;
+  var sigData = {};
+
+  function qid(id) { return document.getElementById(id); }
+  function wrapId() { return pfx === 'pbfp' ? 'pbf-personal' : 'pbf-business'; }
+
+  function updateUI() {
+    var wrap = document.getElementById(wrapId());
+    wrap.querySelectorAll('.pbf-step-btn').forEach(function(b, i) {
+      b.classList.remove('pbf-active', 'pbf-done');
+      if (i + 1 === cur) b.classList.add('pbf-active');
+      else if (i + 1 < cur) b.classList.add('pbf-done');
+    });
+    wrap.querySelectorAll('.pbf-panel').forEach(function(p) { p.classList.remove('pbf-active'); });
+    var panel = qid(pfx + '-step' + cur);
+    if (panel) panel.classList.add('pbf-active');
+
+    var pct = Math.round(cur / total * 100);
+    wrap.querySelector('.pbf-step-lbl').textContent = 'Step ' + cur + ' of ' + total;
+    wrap.querySelector('.pbf-pct-lbl').textContent = pct + '% Complete';
+    wrap.querySelector('.pbf-progress-fill').style.width = pct + '%';
+
+    qid(pfx + '-back').style.display = cur > 1 ? 'inline-flex' : 'none';
+    qid(pfx + '-next').style.display = cur < total ? 'inline-flex' : 'none';
+    qid(pfx + '-submit').style.display = cur === total ? 'inline-flex' : 'none';
+
+    if (cur < total && nextLabels[cur - 1]) {
+      qid(pfx + '-next').innerHTML = 'Next: ' + nextLabels[cur - 1] + ' <i class="fa-solid fa-arrow-right"></i>';
+    }
+    if (cur === total) pbfPopulateReview();
+  }
+
+  function pbfPopulateReview() {
+    var g = function(id) { var e = qid(id); return (e && e.value) ? e.value : '—'; };
+    var tmap = { savings: 'Savings Account', custody: 'Custody Account', numbered: 'Numbered Account', crypto: 'Cryptocurrency Account' };
+
+    if (pfx === 'pbfp') {
+      qid('pbfp-rv-id').textContent = g('pbfp_app_id');
+      var t = document.querySelector('input[name="pbfp_acct_type"]:checked');
+      qid('pbfp-rv-type').textContent = t ? (tmap[t.value] || t.value) : '—';
+      qid('pbfp-rv-cur').textContent = g('pbfp_acur');
+      qid('pbfp-rv-name').textContent = [g('pbfp_first'), g('pbfp_middle'), g('pbfp_last')].filter(v => v !== '—').join(' ') || '—';
+      qid('pbfp-rv-dob').textContent = g('pbfp_dob');
+      qid('pbfp-rv-nat').textContent = g('pbfp_nat');
+      qid('pbfp-rv-pp').textContent = g('pbfp_passport');
+      qid('pbfp-rv-email').textContent = g('pbfp_email');
+      qid('pbfp-rv-mobile').textContent = g('pbfp_mobile');
+      qid('pbfp-rv-country').textContent = g('pbfp_country');
+      var sd = qid('pbfp_sigdate'); if (sd && !sd.value) sd.value = new Date().toISOString().split('T')[0];
+    } else {
+      qid('pbfb-rv-id').textContent = g('pbfb_app_id');
+      var t2 = document.querySelector('input[name="pbfb_acct_type"]:checked');
+      qid('pbfb-rv-type').textContent = t2 ? (tmap[t2.value] || t2.value) : '—';
+      qid('pbfb-rv-cur').textContent = g('pbfb_acur');
+      qid('pbfb-rv-co').textContent = g('pbfb_coname');
+      qid('pbfb-rv-country').textContent = g('pbfb_rcountry');
+      qid('pbfb-rv-cemail').textContent = g('pbfb_cemail');
+      qid('pbfb-rv-inc').textContent = g('pbfb_incdate');
+      qid('pbfb-rv-sname').textContent = [g('pbfb_sfirst'), g('pbfb_smid'), g('pbfb_slast')].filter(v => v !== '—').join(' ') || '—';
+      qid('pbfb-rv-snat').textContent = g('pbfb_snat');
+      qid('pbfb-rv-semail').textContent = g('pbfb_semail');
+      var sd2 = qid('pbfb_sigdate'); if (sd2 && !sd2.value) sd2.value = new Date().toISOString().split('T')[0];
+    }
+  }
+
+  function validateStep(s) {
+    var ok = true;
+    var panel = qid(pfx + '-step' + s);
+    if (!panel) return true;
+    panel.querySelectorAll('.pbf-field').forEach(f => f.classList.remove('pbf-invalid'));
+    panel.querySelectorAll('input[required],select[required],textarea[required]').forEach(function(inp) {
+      var f = inp.closest('.pbf-field');
+      if (!inp.value.trim()) { if (f) f.classList.add('pbf-invalid'); ok = false; }
+    });
+    if (pfx === 'pbfp' && s === 3) {
+      var e = qid('pbfp_email'), c = qid('pbfp_cemail');
+      if (e && c && e.value !== c.value) { var f = c.closest('.pbf-field'); if (f) f.classList.add('pbf-invalid'); ok = false; }
+    }
+    if (pfx === 'pbfb' && s === 4) {
+      var e2 = qid('pbfb_semail'), c2 = qid('pbfb_scemail');
+      if (e2 && c2 && e2.value !== c2.value) { var f2 = c2.closest('.pbf-field'); if (f2) f2.classList.add('pbf-invalid'); ok = false; }
+    }
+    if (pfx === 'pbfb' && s === 2) {
+      var cf = qid('pbfb_cert'), cerr = qid('pbfb-cert-err');
+      if (!cf.files.length) { cerr.style.display = 'block'; ok = false; } else { cerr.style.display = 'none'; }
+    }
+    if (pfx === 'pbfp' && s === 6) { if (!checkFile('pbfp_pp','pbfp-pp-err')) ok = false; if (!checkFile('pbfp_pay','pbfp-pay-err')) ok = false; }
+    if (pfx === 'pbfb' && s === 7) { if (!checkFile('pbfb_pp','pbfb-pp-err')) ok = false; if (!checkFile('pbfb_pay','pbfb-pay-err')) ok = false; }
+    if ((pfx === 'pbfp' && s === 7) || (pfx === 'pbfb' && s === 8)) {
+      var cb = qid(pfx === 'pbfp' ? 'pbfp_agree' : 'pbfb_agree');
+      if (!cb.checked) { ok = false; cb.style.outline = '2px solid var(--error)'; } else { cb.style.outline = ''; }
+      var sk = pfx + '_sigcanvas';
+      var serr = qid(pfx + '-sig-err');
+      if (!sigData[sk]) { serr.style.display = 'block'; ok = false; } else { serr.style.display = 'none'; }
+    }
+    return ok;
+  }
+
+  function checkFile(inputId, errId) {
+    var f = qid(inputId), e = qid(errId);
+    if (!f || !f.files.length) { if (e) e.style.display = 'block'; return false; }
+    if (e) e.style.display = 'none'; return true;
+  }
+
+  // Expose to global
+  var go = function(p, dir) {
+    if (p !== pfx) return;
+    if (dir === 1 && !validateStep(cur)) return;
+    cur = Math.max(1, Math.min(total, cur + dir));
+    updateUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  var submit = function(p, finalStep) {
+    if (p !== pfx) return;
+    if (!validateStep(finalStep)) return;
+    qid(pfx + '-nav').style.display = 'none';
+    document.getElementById(wrapId()).querySelectorAll('.pbf-panel').forEach(p => p.classList.remove('pbf-active'));
+    qid(pfx + '-success').classList.add('pbf-active');
+    var wrap = document.getElementById(wrapId());
+    wrap.querySelector('.pbf-step-lbl').textContent = 'Application Submitted';
+    wrap.querySelector('.pbf-pct-lbl').textContent = '100% Complete';
+    wrap.querySelector('.pbf-progress-fill').style.width = '100%';
+    wrap.querySelectorAll('.pbf-step-btn').forEach(b => b.classList.add('pbf-done'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (!window.pbfGo) window.pbfGo = function(p, dir) {};
+  if (!window.pbfSubmit) window.pbfSubmit = function(p, fs) {};
+
+  var oldGo = window.pbfGo;
+  window.pbfGo = function(p, dir) { go(p, dir); oldGo(p, dir); };
+  var oldSub = window.pbfSubmit;
+  window.pbfSubmit = function(p, fs) { submit(p, fs); oldSub(p, fs); };
+
+  // Radio cards
+  document.querySelectorAll('#' + wrapId() + ' .pbf-radio-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      var r = this.querySelector('input[type="radio"]');
+      if (r) {
+        r.checked = true;
+        var g = this.closest('.pbf-radio-cards');
+        if (g) g.querySelectorAll('.pbf-radio-card').forEach(c => c.classList.remove('pbf-selected'));
+        this.classList.add('pbf-selected');
+      }
+    });
+  });
+
+  // Signature canvas
+  var canvasId = pfx + '_sigcanvas';
+  var cvs = qid(canvasId);
+  if (cvs) {
+    var ctx = cvs.getContext('2d');
+    var drawing = false;
+    function resize() {
+      var r = cvs.parentElement.getBoundingClientRect();
+      cvs.width = r.width; cvs.height = 120;
+      ctx.strokeStyle = '#0b1f3a'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    function pos(e) {
+      var r = cvs.getBoundingClientRect(), sx = cvs.width / r.width, sy = cvs.height / r.height;
+      if (e.touches) return { x: (e.touches[0].clientX - r.left) * sx, y: (e.touches[0].clientY - r.top) * sy };
+      return { x: (e.clientX - r.left) * sx, y: (e.clientY - r.top) * sy };
+    }
+    cvs.addEventListener('mousedown', function(e) { drawing = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    cvs.addEventListener('mousemove', function(e) { if (!drawing) return; var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigData[canvasId] = true; var ph = qid(pfx + '_sigph'); if (ph) ph.style.display = 'none'; });
+    cvs.addEventListener('mouseup', function() { drawing = false; });
+    cvs.addEventListener('mouseleave', function() { drawing = false; });
+    cvs.addEventListener('touchstart', function(e) { e.preventDefault(); drawing = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+    cvs.addEventListener('touchmove', function(e) { e.preventDefault(); if (!drawing) return; var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigData[canvasId] = true; var ph = qid(pfx + '_sigph'); if (ph) ph.style.display = 'none'; }, { passive: false });
+    cvs.addEventListener('touchend', function() { drawing = false; });
+  }
+
+  updateUI();
+}('pbfp', 7, ['Personal Details','Address & Contact','Transaction Profile','Source of Funds','KYC Uploads','Review & Submit']));
+
+(function pbfInit(pfx, total, nextLabels) {
+  var cur = 1;
+  var sigData = {};
+
+  function qid(id) { return document.getElementById(id); }
+  function wrapId() { return 'pbf-business'; }
+
+  function updateUI() {
+    var wrap = document.getElementById(wrapId());
+    wrap.querySelectorAll('.pbf-step-btn').forEach(function(b, i) {
+      b.classList.remove('pbf-active', 'pbf-done');
+      if (i + 1 === cur) b.classList.add('pbf-active');
+      else if (i + 1 < cur) b.classList.add('pbf-done');
+    });
+    wrap.querySelectorAll('.pbf-panel').forEach(function(p) { p.classList.remove('pbf-active'); });
+    var panel = qid(pfx + '-step' + cur);
+    if (panel) panel.classList.add('pbf-active');
+    var pct = Math.round(cur / total * 100);
+    wrap.querySelector('.pbf-step-lbl').textContent = 'Step ' + cur + ' of ' + total;
+    wrap.querySelector('.pbf-pct-lbl').textContent = pct + '% Complete';
+    wrap.querySelector('.pbf-progress-fill').style.width = pct + '%';
+    qid(pfx + '-back').style.display = cur > 1 ? 'inline-flex' : 'none';
+    qid(pfx + '-next').style.display = cur < total ? 'inline-flex' : 'none';
+    qid(pfx + '-submit').style.display = cur === total ? 'inline-flex' : 'none';
+    if (cur < total && nextLabels[cur - 1]) {
+      qid(pfx + '-next').innerHTML = 'Next: ' + nextLabels[cur - 1] + ' <i class="fa-solid fa-arrow-right"></i>';
+    }
+    if (cur === total) pbfPopulateReview();
+  }
+
+  function pbfPopulateReview() {
+    var g = function(id) { var e = qid(id); return (e && e.value) ? e.value : '—'; };
+    var tmap = { savings: 'Savings Account', custody: 'Custody Account', numbered: 'Numbered Account', crypto: 'Cryptocurrency Account' };
+    var t2 = document.querySelector('input[name="pbfb_acct_type"]:checked');
+    qid('pbfb-rv-id').textContent = g('pbfb_app_id');
+    qid('pbfb-rv-type').textContent = t2 ? (tmap[t2.value] || t2.value) : '—';
+    qid('pbfb-rv-cur').textContent = g('pbfb_acur');
+    qid('pbfb-rv-co').textContent = g('pbfb_coname');
+    qid('pbfb-rv-country').textContent = g('pbfb_rcountry');
+    qid('pbfb-rv-cemail').textContent = g('pbfb_cemail');
+    qid('pbfb-rv-inc').textContent = g('pbfb_incdate');
+    qid('pbfb-rv-sname').textContent = [g('pbfb_sfirst'), g('pbfb_smid'), g('pbfb_slast')].filter(v => v !== '—').join(' ') || '—';
+    qid('pbfb-rv-snat').textContent = g('pbfb_snat');
+    qid('pbfb-rv-semail').textContent = g('pbfb_semail');
+    var sd2 = qid('pbfb_sigdate'); if (sd2 && !sd2.value) sd2.value = new Date().toISOString().split('T')[0];
+  }
+
+  function validateStep(s) {
+    var ok = true;
+    var panel = qid(pfx + '-step' + s);
+    if (!panel) return true;
+    panel.querySelectorAll('.pbf-field').forEach(f => f.classList.remove('pbf-invalid'));
+    panel.querySelectorAll('input[required],select[required],textarea[required]').forEach(function(inp) {
+      var f = inp.closest('.pbf-field');
+      if (!inp.value.trim()) { if (f) f.classList.add('pbf-invalid'); ok = false; }
+    });
+    if (pfx === 'pbfb' && s === 4) {
+      var e2 = qid('pbfb_semail'), c2 = qid('pbfb_scemail');
+      if (e2 && c2 && e2.value !== c2.value) { var f2 = c2.closest('.pbf-field'); if (f2) f2.classList.add('pbf-invalid'); ok = false; }
+    }
+    if (pfx === 'pbfb' && s === 2) {
+      var cf = qid('pbfb_cert'), cerr = qid('pbfb-cert-err');
+      if (!cf.files.length) { cerr.style.display = 'block'; ok = false; } else { cerr.style.display = 'none'; }
+    }
+    if (pfx === 'pbfb' && s === 7) { if (!checkFile('pbfb_pp','pbfb-pp-err')) ok = false; if (!checkFile('pbfb_pay','pbfb-pay-err')) ok = false; }
+    if (pfx === 'pbfb' && s === 8) {
+      var cb = qid('pbfb_agree');
+      if (!cb.checked) { ok = false; cb.style.outline = '2px solid var(--error)'; } else { cb.style.outline = ''; }
+      if (!sigData[pfx + '_sigcanvas']) { qid(pfx + '-sig-err').style.display = 'block'; ok = false; } else { qid(pfx + '-sig-err').style.display = 'none'; }
+    }
+    return ok;
+  }
+
+  function checkFile(inputId, errId) {
+    var f = qid(inputId), e = qid(errId);
+    if (!f || !f.files.length) { if (e) e.style.display = 'block'; return false; }
+    if (e) e.style.display = 'none'; return true;
+  }
+
+  var oldGo = window.pbfGo;
+  window.pbfGo = function(p, dir) {
+    if (p === pfx) {
+      if (dir === 1 && !validateStep(cur)) return;
+      cur = Math.max(1, Math.min(total, cur + dir));
+      updateUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else { oldGo(p, dir); }
+  };
+  var oldSub = window.pbfSubmit;
+  window.pbfSubmit = function(p, fs) {
+    if (p === pfx) {
+      if (!validateStep(fs)) return;
+      qid(pfx + '-nav').style.display = 'none';
+      document.getElementById(wrapId()).querySelectorAll('.pbf-panel').forEach(p => p.classList.remove('pbf-active'));
+      qid(pfx + '-success').classList.add('pbf-active');
+      var wrap = document.getElementById(wrapId());
+      wrap.querySelector('.pbf-step-lbl').textContent = 'Application Submitted';
+      wrap.querySelector('.pbf-pct-lbl').textContent = '100% Complete';
+      wrap.querySelector('.pbf-progress-fill').style.width = '100%';
+      wrap.querySelectorAll('.pbf-step-btn').forEach(b => b.classList.add('pbf-done'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else { oldSub(p, fs); }
+  };
+
+  document.querySelectorAll('#pbf-business .pbf-radio-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      var r = this.querySelector('input[type="radio"]');
+      if (r) {
+        r.checked = true;
+        var g = this.closest('.pbf-radio-cards');
+        if (g) g.querySelectorAll('.pbf-radio-card').forEach(c => c.classList.remove('pbf-selected'));
+        this.classList.add('pbf-selected');
+      }
+    });
+  });
+
+  var canvasId = pfx + '_sigcanvas';
+  var cvs = qid(canvasId);
+  if (cvs) {
+    var ctx = cvs.getContext('2d');
+    var drawing = false;
+    function resize() {
+      var r = cvs.parentElement.getBoundingClientRect();
+      cvs.width = r.width; cvs.height = 120;
+      ctx.strokeStyle = '#0b1f3a'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    function pos(e) {
+      var r = cvs.getBoundingClientRect(), sx = cvs.width / r.width, sy = cvs.height / r.height;
+      if (e.touches) return { x: (e.touches[0].clientX - r.left) * sx, y: (e.touches[0].clientY - r.top) * sy };
+      return { x: (e.clientX - r.left) * sx, y: (e.clientY - r.top) * sy };
+    }
+    cvs.addEventListener('mousedown', function(e) { drawing = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    cvs.addEventListener('mousemove', function(e) { if (!drawing) return; var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigData[canvasId] = true; var ph = qid(pfx + '_sigph'); if (ph) ph.style.display = 'none'; });
+    cvs.addEventListener('mouseup', function() { drawing = false; });
+    cvs.addEventListener('mouseleave', function() { drawing = false; });
+    cvs.addEventListener('touchstart', function(e) { e.preventDefault(); drawing = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+    cvs.addEventListener('touchmove', function(e) { e.preventDefault(); if (!drawing) return; var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); sigData[canvasId] = true; var ph = qid(pfx + '_sigph'); if (ph) ph.style.display = 'none'; }, { passive: false });
+    cvs.addEventListener('touchend', function() { drawing = false; });
+  }
+
+  updateUI();
+}('pbfb', 8, ['Company Details','Transaction Profile','Authorized Signatory','Director & UBO','Source of Funds','KYC Uploads','Review & Submit']));
+
+// ============================================================
+// SHARED UTILITIES
+// ============================================================
+window.pbfSave = function() {
+  // Simple visual feedback
+  var btn = event && event.target;
+  if (btn) { var orig = btn.innerHTML; btn.innerHTML = '<i class="fa-solid fa-check"></i> Saved!'; setTimeout(function(){ btn.innerHTML = orig; }, 2000); }
+};
+
+window.pbfFileChange = function(input, fnId, zoneId) {
+  var f = input.files[0];
+  if (f) {
+    var fn = document.getElementById(fnId);
+    if (fn) fn.innerHTML = '<i class="fa-solid fa-check-circle" style="color:var(--success);margin-right:5px;"></i>' + f.name;
+    var z = document.getElementById(zoneId);
+    if (z) { z.style.borderColor = 'var(--success)'; z.style.background = 'rgba(26,122,74,.04)'; }
+  }
+};
+
+window.pbfToggleColl = function(hdr) {
+  var p = hdr.closest('.pbf-coll');
+  if (p) p.classList.toggle('pbf-open');
+};
+
+window.pbfClearSig = function(cid, pid) {
+  var c = document.getElementById(cid);
+  if (c) { var x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); }
+  var ph = document.getElementById(pid);
+  if (ph) ph.style.display = 'flex';
+  // clear sigData — find the right closure
+};
+
+// Drag & drop for upload zones
+document.querySelectorAll('.pbf-upload').forEach(function(zone) {
+  zone.addEventListener('dragover', function(e) { e.preventDefault(); this.classList.add('pbf-dragover'); });
+  zone.addEventListener('dragleave', function() { this.classList.remove('pbf-dragover'); });
+  zone.addEventListener('drop', function(e) {
+    e.preventDefault(); this.classList.remove('pbf-dragover');
+    var input = this.querySelector('input[type="file"]');
+    if (input && e.dataTransfer.files.length) {
+      var dt = new DataTransfer();
+      dt.items.add(e.dataTransfer.files[0]);
+      input.files = dt.files;
+      input.dispatchEvent(new Event('change'));
+    }
+  });
+});
+</script>
+</body>
+</html>
